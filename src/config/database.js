@@ -2,13 +2,14 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// Deteksi mode koneksi (Cloud via DATABASE_URL atau Lokal via parameter terpisah)
-const isProduction = process.env.DATABASE_URL ? true : false;
+// Deteksi mode koneksi menggunakan POSTGRES_URL (sesuai Vercel) atau DATABASE_URL
+const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
+const isProduction = connectionString ? true : false;
 
 const pool = new Pool(
   isProduction
     ? {
-        connectionString: process.env.DATABASE_URL,
+        connectionString: connectionString,
         ssl: { rejectUnauthorized: false }
       }
     : {
