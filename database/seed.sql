@@ -1,0 +1,71 @@
+-- Seed Admin (Password Default: admin123 -> $2a$10$wT3wY5Z.O5e5W6d3w8O3uO2A1x9/e0aX4y6z8A7b6c5d4e3f2g1h.)
+INSERT INTO users (name, email, password, role) 
+VALUES ('Administrator', 'admin@moviedata.com', '$2a$10$wT3wY5Z.O5e5W6d3w8O3uO2A1x9/e0aX4y6z8A7b6c5d4e3f2g1h.', 'admin');
+
+-- Seed Genres (10 Data Master)
+INSERT INTO genres (id, name, description) VALUES
+(1, 'Action', 'Film yang berfokus pada pertarungan, kejar-kejaran, dan adegan berisiko tinggi.'),
+(2, 'Adventure', 'Film tentang perjalanan seru dan eksplorasi tempat baru.'),
+(3, 'Animation', 'Film berbentuk animasi 2D/3D untuk segala usia.'),
+(4, 'Comedy', 'Film bernuansa humor yang bertujuan menghibur.'),
+(5, 'Drama', 'Film yang berfokus pada konflik emosional dan hubungan karakter.'),
+(6, 'Fantasy', 'Film yang menghadirkan elemen sihir dan dunia imajinatif.'),
+(7, 'Horror', 'Film yang dirancang untuk memicu rasa takut dan tegang.'),
+(8, 'Romance', 'Film yang berfokus pada kisah percintaan.'),
+(9, 'Sci-Fi', 'Film berbasis spekulasi sains dan teknologi masa depan.'),
+(10, 'Thriller', 'Film dengan ketegangan tinggi dan alur misteri yang pekat.');
+
+SELECT setval('genres_id_seq', (SELECT MAX(id) FROM genres));
+
+-- Seed Movies (50 Data Lengkap)
+INSERT INTO movies (genre_id, title, description, release_year, duration, rating, director, language, country, budget, box_office, poster_url) VALUES
+(9, 'Inception', 'Seorang pencuri ulung mencuri rahasia melalui alam bawah sadar saat bermimpi.', 2010, 148, 8.8, 'Christopher Nolan', 'English', 'USA', 160000000, 839000000, 'https://images.unsplash.com/photo-1536440136628-849c177e76a1'),
+(9, 'Interstellar', 'Tim penjelajah melintasi lubang cacing untuk memastikan keberlangsungan hidup manusia.', 2014, 169, 8.7, 'Christopher Nolan', 'English', 'USA', 165000000, 773000000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(9, 'The Matrix', 'Seorang peretas mengetahui realitas nyata dari pemberontak misterius.', 1999, 136, 8.7, 'Lana Wachowski, Lilly Wachowski', 'English', 'USA', 63000000, 467200000, 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5'),
+(1, 'The Dark Knight', 'Batman menghadapi kejahatan terorganisir di Gotham yang dipimpin oleh Joker.', 2008, 152, 9.0, 'Christopher Nolan', 'English', 'USA', 185000000, 1006000000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(5, 'The Shawshank Redemption', 'Dua pria terpidana membentuk ikatan persahabatan selama bertahun-tahun di penjara.', 1994, 142, 9.3, 'Frank Darabont', 'English', 'USA', 25000000, 28880000, 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330'),
+(5, 'Pulp Fiction', 'Kisah kejahatan di Los Angeles yang saling berhubungan antar karakter unik.', 1994, 154, 8.9, 'Quentin Tarantino', 'English', 'USA', 8000000, 213900000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(5, 'Forrest Gump', 'Seorang pria sederhana menyaksikan dan mempengaruhi peristiwa sejarah Amerika.', 1994, 142, 8.8, 'Robert Zemeckis', 'English', 'USA', 55000000, 678200000, 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1'),
+(5, 'Fight Club', 'Seorang pekerja kantoran membentuk klub pertarungan bawah tanah.', 1999, 139, 8.8, 'David Fincher', 'English', 'USA', 63000000, 101200000, 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23'),
+(6, 'The Lord of the Rings: The Fellowship of the Ring', 'Cincin utama harus dihancurkan untuk menyelamatkan Middle-earth.', 2001, 178, 8.8, 'Peter Jackson', 'English', 'New Zealand', 93000000, 898200000, 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23'),
+(6, 'The Lord of the Rings: The Return of the King', 'Pertempuran akhir untuk Middle-earth dimulai saat Frodo mendekati Hordor.', 2003, 201, 9.0, 'Peter Jackson', 'English', 'New Zealand', 94000000, 1146000000, 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23'),
+(1, 'Gladiator', 'Mantan jenderal Romawi menuntut balas dendam pada kaisar korup.', 2000, 155, 8.5, 'Ridley Scott', 'English', 'UK', 103000000, 465400000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(3, 'Spirited Away', 'Gadis muda terperangkap di dunia roh dan berusaha menyelamatkan orang tuanya.', 2001, 125, 8.6, 'Hayao Miyazaki', 'Japanese', 'Japan', 19000000, 395800000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(5, 'Parasite', 'Keluarga miskin menyusup ke kehidupan keluarga kaya dengan tipu daya.', 2019, 132, 8.5, 'Bong Joon Ho', 'Korean', 'South Korea', 11400000, 263100000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(10, 'Se7en', 'Dua detektif memburu pembunuh berantai yang terinspirasi tujuh dosa besar.', 1995, 127, 8.6, 'David Fincher', 'English', 'USA', 33000000, 327300000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(10, 'The Silence of the Lambs', 'Agen FBI meminta bantuan penganibal genius untuk menangkap pembunuh berantai.', 1991, 118, 8.6, 'Jonathan Demme', 'English', 'USA', 19000000, 272700000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(5, 'Whiplash', 'Seorang drummer muda berbakat didorong hingga batas kemampuan oleh instruktur kejam.', 2014, 106, 8.5, 'Damien Chazelle', 'English', 'USA', 3300000, 49000000, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4'),
+(5, 'The Prestige', 'Dua pesulap bersaing secara obsesif menciptakan ilusi terbaik.', 2006, 130, 8.5, 'Christopher Nolan', 'English', 'UK', 40000000, 109700000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(1, 'Avengers: Infinity War', 'Avengers bertempur melawan Thanos yang berusaha mengumpulkan Stone rahasia.', 2018, 149, 8.4, 'Anthony Russo, Joe Russo', 'English', 'USA', 325000000, 2048000000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(1, 'Avengers: Endgame', 'Avengers tersisa menyusun rencana mengembalikan kehancuran akibat tindakan Thanos.', 2019, 181, 8.4, 'Anthony Russo, Joe Russo', 'English', 'USA', 356000000, 2798000000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(3, 'Your Name.', 'Dua remaja secara misterius bertukar tubuh dan menjalin hubungan tak terduga.', 2016, 106, 8.4, 'Makoto Shinkai', 'Japanese', 'Japan', 3000000, 357900000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(9, 'Alien', 'Awak kapal ruang angkasa diserang makhluk asing mematikan.', 1979, 117, 8.5, 'Ridley Scott', 'English', 'UK', 11000000, 106300000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(1, 'Aliens', 'Ellen Ripley kembali ke planet asal untuk melawan sarang alien.', 1986, 137, 8.4, 'James Cameron', 'English', 'USA', 18500000, 131100000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(3, 'Spider-Man: Into the Spider-Verse', 'Miles Morales menjadi Spider-Man baru dan bertemu spider-heroes dari dimensi lain.', 2018, 117, 8.4, 'Bob Persichetti, Peter Ramsey', 'English', 'USA', 90000000, 375500000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(3, 'Spider-Man: Across the Spider-Verse', 'Miles Morales menjelajahi Multiverse dan berkonflik dengan tim Spider-People.', 2023, 140, 8.7, 'Joaquim Dos Santos, Kemp Powers', 'English', 'USA', 100000000, 690900000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(5, 'The Departed', 'Seorang polisi menyusup ke geng kejahatan, sementara anggota geng menyusup ke kepolisian.', 2006, 151, 8.5, 'Martin Scorsese', 'English', 'USA', 90000000, 291500000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(5, 'The Pianist', 'Seorang musisi Yahudi berusaha bertahan hidup di ghetto Warsawa selama Perang Dunia II.', 2002, 150, 8.5, 'Roman Polanski', 'English', 'Poland', 35000000, 120100000, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4'),
+(5, 'Whiplash 2', 'Kisah perjuangan komposer baru mengejar impian musik jazz di New York.', 2021, 110, 8.0, 'Damien Chazelle', 'English', 'USA', 10000000, 25000000, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4'),
+(9, 'Terminator 2: Judgment Day', 'Cyborg dikirim kembali untuk melindungi John Connor dari terminator pembunuh canggih.', 1991, 137, 8.6, 'James Cameron', 'English', 'USA', 102000000, 520900000, 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5'),
+(1, 'Mad Max: Fury Road', 'Pemberontak wanita dan mantan tawanan melarikan diri dari penguasa tirani di padang pasir.', 2015, 120, 8.1, 'George Miller', 'English', 'Australia', 150000000, 380400000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(5, 'Joker', 'Seorang komedian yang diabaikan masyarakat tenggelam dalam kejahatan dan nihilisme.', 2019, 122, 8.4, 'Todd Phillips', 'English', 'USA', 55000000, 1074000000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(7, 'The Shining', 'Seorang keluarga mengurus hotel terisolasi di mana pengaruh gaib membuat sang ayah gila.', 1980, 146, 8.4, 'Stanley Kubrick', 'English', 'USA', 19000000, 47300000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(7, 'Psycho', 'Seorang sekretaris kabur dan menginap di motel yang dikelola pria dengan gangguan mental.', 1960, 109, 8.5, 'Alfred Hitchcock', 'English', 'USA', 806000, 50000000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(3, 'WALL-E', 'Robot pembersih sampah kecil di bumi memulai perjalanan antariksa yang menentukan nasib manusia.', 2008, 98, 8.4, 'Andrew Stanton', 'English', 'USA', 180000000, 521300000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(3, 'Toy Story', 'Mainan anak laki-laki merasa terancam saat figur aksi ruang angkasa baru menggantikan posisinya.', 1995, 81, 8.3, 'John Lasseter', 'English', 'USA', 30000000, 373000000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(3, 'Coco', 'Anak laki-laki memasuki Land of the Dead untuk mengungkap rahasia keluarga bermusiknya.', 2017, 105, 8.4, 'Lee Unkrich', 'English', 'USA', 175000000, 807800000, 'https://images.unsplash.com/photo-1534447677768-be436bb09401'),
+(8, 'La La Land', 'Musisi jazz dan aktris pemula jatuh cinta sambil mengejar impian di Los Angeles.', 2016, 128, 8.0, 'Damien Chazelle', 'English', 'USA', 30000000, 447400000, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4'),
+(8, 'Before Sunrise', 'Dua orang asing bertemu di kereta dan menghabiskan satu malam romantis di Wina.', 1995, 101, 8.1, 'Richard Linklater', 'English', 'USA', 2500000, 5500000, 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4'),
+(9, 'Blade Runner 2049', 'Replicant baru menemukan rahasia yang terkubur lama yang bisa mengacaukan masyarakat.', 2017, 164, 8.0, 'Denis Villeneuve', 'English', 'USA', 150000000, 260500000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(9, 'Dune', 'Putra keluarga bangsawan terlibat dalam perang memperebutkan planet paling berbahaya.', 2021, 155, 8.0, 'Denis Villeneuve', 'English', 'USA', 165000000, 402000000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(9, 'Dune: Part Two', 'Paul Atreides bersatu dengan Chani untuk membalas dendam pada konspirator sejarahnya.', 2024, 166, 8.6, 'Denis Villeneuve', 'English', 'USA', 190000000, 711800000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(4, 'The Grand Budapest Hotel', 'Petualangan seorang manajer hotel legendaris dan lobi boy yang menjadi sahabatnya.', 2014, 99, 8.1, 'Wes Anderson', 'English', 'Germany', 25000000, 172900000, 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba'),
+(5, 'Oppenheimer', 'Kisah fisikawan J. Robert Oppenheimer dalam mengendalikan Proyek Manhattan.', 2023, 180, 8.9, 'Christopher Nolan', 'English', 'USA', 100000000, 957000000, 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1'),
+(5, '1917', 'Dua tentara Inggris melintasi wilayah musuh untuk menyampaikan pesan penyelamat pasukan.', 2019, 119, 8.2, 'Sam Mendes', 'English', 'UK', 90000000, 384900000, 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1'),
+(10, 'Shutter Island', 'Detektif menyelidiki hilangnya pembunuh dari rumah sakit jiwa di pulau terisolasi.', 2010, 138, 8.2, 'Martin Scorsese', 'English', 'USA', 80000000, 294800000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(10, 'Memento', 'Pria dengan amnesia jangka pendek mencoba melacak pembunuh istrinya.', 2000, 113, 8.4, 'Christopher Nolan', 'English', 'USA', 9000000, 40000000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(1, 'John Wick', 'Mantan pembunuh bayaran keluar dari pensiun untuk membalas dendam atas penjahat gangster.', 2014, 101, 7.4, 'Chad Stahelski', 'English', 'USA', 20000000, 86000000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(1, 'John Wick: Chapter 4', 'John Wick menemukan jalan mengalahkan High Table demi meraih kebebasan mutlak.', 2023, 169, 7.7, 'Chad Stahelski', 'English', 'USA', 100000000, 440100000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5'),
+(2, 'Avatar', 'Mantan Marinir yang lumpuh dikirim ke planet Pandora dalam misi yang serba konflik.', 2009, 162, 7.9, 'James Cameron', 'English', 'USA', 237000000, 2923000000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(2, 'Avatar: The Way of Water', 'Jake Sully dan Neytiri melindungi keluarga mereka dari ancaman lama yang kembali.', 2022, 192, 7.6, 'James Cameron', 'English', 'USA', 350000000, 2320000000, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa'),
+(7, 'Get Out', 'Pria muda berkunjung ke rumah orang tua pacarnya dan menemukan rahasia mengerikan.', 2017, 104, 7.7, 'Jordan Peele', 'English', 'USA', 4500000, 255700000, 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5');
