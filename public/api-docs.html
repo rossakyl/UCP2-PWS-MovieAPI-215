@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumentasi API - MovieData API</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Dokumentasi REST API MovieData</h1>
+    <a href="/" class="btn">Kembali ke Beranda</a>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h2>Autentikasi Header</h2>
+      <p>Seluruh request ke endpoint publik Movie API wajib menyertakan header:</p>
+      <pre><code>x-api-key: movieapi_xxxxxxxxxxxxxxxxxxxxx</code></pre>
+    </div>
+    <div class="card">
+      <h2>1. GET /api/movies</h2>
+      <p>Mengambil daftar film dengan pagination dan filter.</p>
+      <p><b>Parameter Query:</b> <code>page</code>, <code>limit</code>, <code>genre</code>, <code>year</code>, <code>min_rating</code></p>
+      <p><b>Contoh Request:</b> <code>/api/movies?page=1&limit=2&genre=Sci-Fi</code></p>
+    </div>
+    <div class="card">
+      <h2>2. GET /api/movies/search</h2>
+      <p>Mencari film berdasarkan judul, sutradara, atau deskripsi.</p>
+      <p><b>Contoh Request:</b> <code>/api/movies/search?q=inception</code></p>
+    </div>
+    <div class="card">
+      <h2>3. GET /api/movies/:id</h2>
+      <p>Mengambil informasi mendalam dari satu film spesifik.</p>
+    </div>
+  </div>
+</body>
+</html>

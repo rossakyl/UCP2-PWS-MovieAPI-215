@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieData API - Provider REST API Film</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; } /* Efek scroll halus */
+    body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+
+    /* HERO SECTION */
+    .hero-container {
+      position: relative;
+      min-height: 85vh;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.95) 100%),
+                  url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      padding: 1.5rem 2rem 5rem 2rem;
+    }
+
+    /* FLOATING NAVBAR */
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
+    .brand-icon { background: #e11d48; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+
+    nav { display: flex; align-items: center; gap: 20px; }
+    nav a { text-decoration: none; color: #475569; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: #e11d48; }
+
+    .nav-buttons { display: flex; gap: 8px; align-items: center; }
+    
+    .btn { padding: 0.65rem 1.4rem; border-radius: 30px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.25s ease; display: inline-block; border: 1px solid transparent; }
+    .btn-primary { background: #e11d48; color: white; box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4); }
+    .btn-primary:hover { background: #be123c; transform: translateY(-1px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(4px); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.3); }
+    .btn-login { color: #0f172a; font-weight: 600; padding: 0.5rem 1rem; text-decoration: none; }
+
+    /* HERO CONTENT */
+    .hero-content { max-width: 850px; margin: 4rem auto 2rem auto; text-align: center; }
+    .hero-content h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero-content p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; margin: 0 auto 2.25rem auto; }
+    .cta-group { display: flex; gap: 14px; justify-content: center; }
+
+    /* LAYOUT & CARDS */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-padding { padding: 5rem 0; }
+    .section-title { text-align: center; margin-bottom: 3rem; }
+    .section-title h2 { font-size: 2.2rem; font-weight: 800; color: #0f172a; }
+    .section-title p { color: #64748b; font-size: 1rem; margin-top: 8px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; margin-top: -4rem; position: relative; z-index: 10; }
+    .feature-card { background: #ffffff; padding: 2rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .feature-icon { width: 50px; height: 50px; background: #ffe4e6; color: #e11d48; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
+
+    /* PRICING SECTION */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .pricing-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.5rem 2rem; text-align: center; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+    .pricing-card.popular { border: 2px solid #e11d48; box-shadow: 0 10px 30px rgba(225, 29, 72, 0.15); }
+    .badge-popular { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #e11d48; color: white; padding: 4px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+    .price { font-size: 2.5rem; font-weight: 800; color: #0f172a; margin: 1rem 0; }
+    .price span { font-size: 1rem; color: #64748b; font-weight: 400; }
+    .pricing-features { list-style: none; margin: 1.5rem 0 2rem 0; text-align: left; }
+    .pricing-features li { padding: 8px 0; color: #475569; font-size: 0.95rem; border-bottom: 1px dashed #f1f5f9; }
+
+    /* SUPPORT SECTION */
+    .support-box { background: white; border-radius: 16px; border: 1px solid #e2e8f0; padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .support-item h4 { font-size: 1.1rem; color: #0f172a; margin-bottom: 8px; }
+    .support-item p { color: #64748b; font-size: 0.95rem; }
+
+    footer { text-align: center; padding: 2.5rem 0; color: #94a3b8; font-size: 0.875rem; border-top: 1px solid #e2e8f0; background: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <div class="hero-container">
+    <header>
+      <a href="/" class="brand">
+        <div class="brand-icon">🎬</div>
+        <span style="font-weight: 700; font-size: 1.1rem;">MovieData <span style="color: #e11d48;">API</span></span>
+      </a>
+
+      <!-- MENU NAVIGASI DENGAN ANCHOR SCROLL -->
+      <nav>
+        <a href="/api-docs.html">Documentation</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-buttons">
+        <a href="/login.html" class="btn-login">Login</a>
+        <a href="/register.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">Sign up</a>
+      </div>
+    </header>
+
+    <div class="hero-content">
+      <h1>Movie APIs for<br>Every Use Case</h1>
+      <p>MovieData provides global movie catalogs, real-time ratings, release schedules, and structured metadata for developers and modern entertainment businesses.</p>
+      <div class="cta-group">
+        <a href="/register.html" class="btn btn-primary">Get API key</a>
+        <a href="/api-docs.html" class="btn btn-outline">API Docs</a>
+      </div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- HIGHLIGHT CARDS -->
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>High Performance</h3>
+        <p>Restful JSON endpoints with ultra-fast latency designed to serve high-traffic production apps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <h3>Developer Dashboard</h3>
+        <p>Manage your API keys, request metrics, rate limits, and authentication credentials seamlessly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Rich Metadata</h3>
+        <p>Comprehensive information including genres, full cast details, release years, and live user ratings.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION PRICING (DITAMBAHKAN) -->
+  <section id="pricing" class="section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simple & Transparent Pricing</h2>
+        <p>Pilih paket API yang paling sesuai dengan skala kebutuhan aplikasi Anda.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Paket Free -->
+        <div class="pricing-card">
+          <h3>Free Developer</h3>
+          <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Cocok untuk eksperimen & proyek belajar</p>
+          <div class="price">Rp 0 <span>/ bulan</span></div>
+          <ul class="pricing-features">
+            <li>✅ 1.000 Request / Hari</li>
+            <li>✅ Akses ke semua Endpoint Utama</li>
+            <li>✅ Respon Format JSON</li>
+            <li>❌ Priority Rate Limit</li>
+          </ul>
+          <a href="/register.html" class="btn btn-outline" style="border-color: #cbd5e1; color: #0f172a; width: 100%;">Mulai Gratis</a>
+        </div>
+
+        <!-- Paket Pro (Popular) -->
+        <div class="pricing-card popular">
+          <div class="badge-popular">Paling Populer</div>
+          <h3>Pro Developer</h3>
+          <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Untuk aplikasi komersial & startup</p>
+          <div class="price">Rp 99K <span>/ bulan</span></div>
+          <ul class="pricing-features">
+            <li>✅ 100.000 Request / Hari</li>
+            <li>✅ Akses High-Speed Endpoints</li>
+            <li>✅ Multi-Keys Management</li>
+            <li>✅ Dukungan Email Priority</li>
+          </ul>
+          <a href="/register.html" class="btn btn-primary" style="width: 100%;">Daftar Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SUPPORT (DITAMBAHKAN) -->
+  <section id="support" class="section-padding" style="background-color: #f1f5f9;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Bantuan & Bimbingan (Support)</h2>
+        <p>Membutuhkan bantuan teknis atau memiliki pertanyaan seputar integrasi API?</p>
+      </div>
+
+      <div class="support-box">
+        <div class="support-item">
+          <h4>📖 Dokumentasi Lengkap</h4>
+          <p>Pelajari struktur JSON, parameter filter, serta kode respon HTTP pada <a href="/api-docs.html" style="color: #e11d48; font-weight: 600;">Halaman Dokumentasi</a> kami.</p>
+        </div>
+        <div class="support-item">
+          <h4>💬 Komunitas & FAQ</h4>
+          <p>Temukan jawaban langsung untuk kendala integrasi umum dan panduan otentikasi API Key.</p>
+        </div>
+        <div class="support-item">
+          <h4>✉️ Hubungi Developer</h4>
+          <p>Kirim pesan langsung ke tim pengembang kami via email di <strong style="color: #0f172a;">support@moviedata.api</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 MovieData API Platform. All rights reserved.
+  </footer>
+
+</body>
+</html>

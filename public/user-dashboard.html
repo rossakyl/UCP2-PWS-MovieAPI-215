@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Dashboard - MovieData API</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; min-height: 100vh; }
+
+    /* FLOATING HEADER */
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 90;
+      max-width: 1100px;
+      width: 95%;
+      margin: 15px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
+    .brand-icon { background: #e11d48; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* BUTTONS */
+    .btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: #e11d48; color: white; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25); }
+    .btn-primary:hover { background: #be123c; transform: translateY(-1px); }
+    .btn-secondary { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .btn-secondary:hover { background: #e2e8f0; color: #0f172a; }
+    .btn-danger { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
+    .btn-danger:hover { background: #ffe4e6; }
+
+    /* MAIN CONTAINER & CARDS */
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title h2 { font-size: 1.35rem; font-weight: 700; color: #0f172a; }
+    .card-title p { color: #64748b; font-size: 0.9rem; margin-top: 4px; }
+
+    /* TABLE STYLES */
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0.5rem; }
+    th { background: #f8fafc; color: #475569; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    td { padding: 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; color: #334155; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+
+    td code {
+      background: #f1f5f9;
+      color: #e11d48;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.875rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* BADGES & TABS */
+    .badge-endpoint {
+      background: #f0f9ff;
+      color: #0369a1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      font-family: monospace;
+      border: 1px solid #bae6fd;
+    }
+
+    .tab-buttons { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* JSON RAW RESPONSE WRAPPER */
+    .json-wrapper {
+      background-color: #0f172a !important;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid #1e293b;
+      overflow-x: auto;
+    }
+    .json-wrapper pre,
+    .json-wrapper code {
+      background: transparent !important;
+      color: #94a3b8 !important;
+      border: none !important;
+      padding: 0 !important;
+      font-family: 'Consolas', 'Monaco', monospace !important;
+      font-size: 0.875rem !important;
+      line-height: 1.6 !important;
+    }
+    .json-wrapper .jk { color: #38bdf8 !important; }
+    .json-wrapper .js { color: #f43f5e !important; }
+    .json-wrapper .jn { color: #fbbf24 !important; }
+
+    /* MODAL CUSTOM STYLES */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      border: 1px solid #e2e8f0;
+      transform: translateY(20px);
+      transition: all 0.25s ease;
+    }
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+    .modal-header h3 { font-size: 1.25rem; font-weight: 700; color: #0f172a; }
+    .modal-header p { font-size: 0.875rem; color: #64748b; margin-top: 4px; }
+    
+    .modal-body { margin: 1.5rem 0; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus { border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1); }
+    
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; }
+  </style>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user.js"></script>
+</head>
+<body>
+
+  <!-- FLOATING NAVBAR -->
+  <header>
+    <a href="/" class="brand">
+      <div class="brand-icon">🎬</div>
+      <span style="font-weight: 700; font-size: 1.1rem;">MovieData <span style="color: #e11d48;">API</span></span>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="btn btn-secondary">🏠 Dashboard Utama</a>
+      <a href="/api-docs.html" class="btn btn-secondary">Dokumentasi API</a>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- API KEYS SECTION -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <h2>Kunci API Anda</h2>
+          <p>Kelola API Key untuk mengautentikasi permintaan aplikasi Anda ke server.</p>
+        </div>
+        <!-- Tombol memicu modal custom -->
+        <button onclick="openCreateKeyModal()" class="btn btn-primary">+ Buat Kunci Baru</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Aplikasi</th>
+            <th>API Key</th>
+            <th>Status</th>
+            <th style="text-align: right;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="api-key-list">
+          <!-- Data dimuat secara dinamis via JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PREVIEW DATA SECTION -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <h2>Struktur Output Respon API</h2>
+          <p>Gambaran bentuk format data film yang dikembalikan oleh API Key Anda.</p>
+        </div>
+        <span class="badge-endpoint">GET /api/v1/movies</span>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab('table-view', this)">Tampilan Tabel</button>
+        <button class="tab-btn" onclick="switchTab('json-view', this)">JSON Raw Response</button>
+      </div>
+
+      <!-- TAB 1: TABLE PREVIEW -->
+      <div id="table-view" class="tab-content active">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Judul Film</th>
+              <th>Genre</th>
+              <th>Tahun Rilis</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>1</code></td>
+              <td><strong>Inception</strong></td>
+              <td><span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">Sci-Fi</span></td>
+              <td>2010</td>
+              <td>⭐ 8.8 / 10</td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td><strong>The Dark Knight</strong></td>
+              <td><span style="background: #fce7f3; color: #be185d; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">Action</span></td>
+              <td>2008</td>
+              <td>⭐ 9.0 / 10</td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td><strong>Interstellar</strong></td>
+              <td><span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">Sci-Fi</span></td>
+              <td>2014</td>
+              <td>⭐ 8.6 / 10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2: JSON RAW PREVIEW -->
+      <div id="json-view" class="tab-content">
+        <div class="json-wrapper">
+          <pre><code>{
+  <span class="jk">"status"</span>: <span class="js">"success"</span>,
+  <span class="jk">"total_data"</span>: <span class="jn">3</span>,
+  <span class="jk">"data"</span>: [
+    {
+      <span class="jk">"id"</span>: <span class="jn">1</span>,
+      <span class="jk">"title"</span>: <span class="js">"Inception"</span>,
+      <span class="jk">"genre"</span>: <span class="js">"Sci-Fi"</span>,
+      <span class="jk">"release_year"</span>: <span class="jn">2010</span>,
+      <span class="jk">"rating"</span>: <span class="jn">8.8</span>
+    },
+    {
+      <span class="jk">"id"</span>: <span class="jn">2</span>,
+      <span class="jk">"title"</span>: <span class="js">"The Dark Knight"</span>,
+      <span class="jk">"genre"</span>: <span class="js">"Action"</span>,
+      <span class="jk">"release_year"</span>: <span class="jn">2008</span>,
+      <span class="jk">"rating"</span>: <span class="jn">9.0</span>
+    },
+    {
+      <span class="jk">"id"</span>: <span class="jn">3</span>,
+      <span class="jk">"title"</span>: <span class="js">"Interstellar"</span>,
+      <span class="jk">"genre"</span>: <span class="js">"Sci-Fi"</span>,
+      <span class="jk">"release_year"</span>: <span class="jn">2014</span>,
+      <span class="jk">"rating"</span>: <span class="jn">8.6</span>
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL CUSTOM UNTUK PEMBUATAN API KEY -->
+  <div id="createKeyModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Buat API Key Baru</h3>
+        <p>Berikan nama label untuk membedakan penggunaan kunci API Anda.</p>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="appNameInput">Nama Aplikasi</label>
+          <input type="text" id="appNameInput" class="form-control" placeholder="cth. Mobile App iOS, Website Utama" autofocus>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeCreateKeyModal()" class="btn btn-secondary">Batal</button>
+        <button onclick="submitCreateKey()" class="btn btn-primary">Generate Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* KONTROL MODAL DIALOG */
+    function openCreateKeyModal() {
+      const modal = document.getElementById('createKeyModal');
+      const input = document.getElementById('appNameInput');
+      input.value = '';
+      modal.classList.add('active');
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closeCreateKeyModal() {
+      document.getElementById('createKeyModal').classList.remove('active');
+    }
+
+    function submitCreateKey() {
+      const appName = document.getElementById('appNameInput').value.trim();
+      if (!appName) {
+        alert('Nama aplikasi wajib diisi.');
+        return;
+      }
+      
+      closeCreateKeyModal();
+      
+      if (typeof createApiKey === 'function') {
+        createApiKey(appName);
+      }
+    }
+  </script>
+</body>
+</html>
