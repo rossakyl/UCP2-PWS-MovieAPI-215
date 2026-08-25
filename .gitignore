@@ -1,0 +1,5 @@
+# Dependency folder (wajib diabaikan)
+node_modules/
+
+# Environment variables & secrets
+.env
